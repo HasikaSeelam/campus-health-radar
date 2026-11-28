@@ -14,8 +14,55 @@ type ReportResponse = {
   report_count: number
 }
 
+type TrendItem = {
+  label: string
+  count: number
+}
+
+type Trends = {
+  symptoms: TrendItem[]
+  severities: TrendItem[]
+  areas: TrendItem[]
+}
+
+type TrendCardProps = {
+  title: string
+  description: string
+  items: TrendItem[]
+}
+
+function TrendCard({ title, description, items }: TrendCardProps) {
+  const largestCount = Math.max(...items.map((item) => item.count), 1)
+
+  return (
+    <article className="trend-card">
+      <h3>{title}</h3>
+      <p>{description}</p>
+
+      <div className="trend-list">
+        {items.map((item) => (
+          <div className="trend-item" key={item.label}>
+            <div className="trend-item-heading">
+              <span>{item.label}</span>
+              <strong>{item.count}</strong>
+            </div>
+
+            <div className="trend-bar">
+              <div
+                className="trend-bar-fill"
+                style={{ width: `${(item.count / largestCount) * 100}%` }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </article>
+  )
+}
+
 function App() {
   const [summary, setSummary] = useState<Summary | null>(null)
+  const [trends, setTrends] = useState<Trends | null>(null)
   const [symptom, setSymptom] = useState('Cough')
   const [severity, setSeverity] = useState('Mild')
   const [campusArea, setCampusArea] = useState('Library')
@@ -23,10 +70,17 @@ function App() {
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   useEffect(() => {
-    fetch('/api/summary')
-      .then((response) => response.json())
-      .then((data: Summary) => setSummary(data))
-      .catch(() => setStatus('Could not connect to the Campus Health Radar server.'))
+    Promise.all([
+      fetch('/api/summary').then((response) => response.json()),
+      fetch('/api/trends').then((response) => response.json()),
+    ])
+      .then(([summaryData, trendsData]: [Summary, Trends]) => {
+        setSummary(summaryData)
+        setTrends(trendsData)
+      })
+      .catch(() =>
+        setStatus('Could not connect to the Campus Health Radar server.'),
+      )
   }, [])
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -52,13 +106,20 @@ function App() {
       }
 
       const data: ReportResponse = await response.json()
+      const trendsResponse = await fetch('/api/trends')
+
+      if (!trendsResponse.ok) {
+        throw new Error('Could not refresh trends')
+      }
+
+      const updatedTrends: Trends = await trendsResponse.json()
 
       setSummary((currentSummary) =>
         currentSummary
           ? { ...currentSummary, report_count: data.report_count }
           : currentSummary,
       )
-
+      setTrends(updatedTrends)
       setStatus('Your simulated report was submitted successfully.')
     } catch {
       setStatus('The report could not be submitted. Please try again.')
@@ -145,6 +206,37 @@ function App() {
 
           {status && <p className="status-message">{status}</p>}
         </article>
+      </section>
+
+      <section className="trends-section">
+        <div className="section-heading">
+          <div>
+            <p className="card-label">Seven-day snapshot</p>
+            <h2>Campus trends</h2>
+          </div>
+
+          <span className="simulation-badge">Simulated data</span>
+        </div>
+
+        <div className="trend-grid">
+          <TrendCard
+            title="Top symptoms"
+            description="Most frequently selected symptoms"
+            items={trends?.symptoms ?? []}
+          />
+
+          <TrendCard
+            title="Severity"
+            description="Self-reported symptom intensity"
+            items={trends?.severities ?? []}
+          />
+
+          <TrendCard
+            title="Campus areas"
+            description="General areas represented in reports"
+            items={trends?.areas ?? []}
+          />
+        </div>
       </section>
 
       <footer>
