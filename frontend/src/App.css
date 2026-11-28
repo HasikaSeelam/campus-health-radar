@@ -1,184 +1,292 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+* {
+  box-sizing: border-box;
+}
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: #eef9ff;
+  background: #061421;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(52, 211, 188, 0.12), transparent 30%),
+    radial-gradient(circle at 85% 20%, rgba(44, 127, 184, 0.14), transparent 28%),
+    #061421;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 64px 0 28px;
 }
 
 .hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+  max-width: 720px;
+  margin-bottom: 38px;
 }
 
-#center {
+.eyebrow,
+.card-label {
+  color: #65e6d5;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 10px 0;
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.subtitle {
+  max-width: 580px;
+  margin: 20px 0 0;
+  color: #9fb5c5;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+}
+
+.radar-card,
+.form-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(143, 225, 217, 0.18);
+  border-radius: 28px;
+  background: rgba(10, 31, 47, 0.86);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(16px);
+}
+
+.radar-card {
   display: flex;
+  min-height: 520px;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+  align-items: center;
+  justify-content: center;
+  padding: 42px;
+  text-align: center;
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+.radar-card::before {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: rgba(76, 224, 207, 0.06);
+  content: "";
+  filter: blur(55px);
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
+.radar {
   position: relative;
+  display: grid;
+  width: 240px;
+  height: 240px;
+  margin: 32px 0;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(101, 230, 213, 0.45);
+  border-radius: 50%;
+  background:
+    linear-gradient(rgba(101, 230, 213, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(101, 230, 213, 0.14) 1px, transparent 1px),
+    radial-gradient(circle, rgba(101, 230, 213, 0.1), rgba(5, 20, 33, 0.95) 70%);
+  background-size: 30px 30px, 30px 30px, auto;
+  box-shadow:
+    inset 0 0 50px rgba(56, 220, 200, 0.1),
+    0 0 50px rgba(56, 220, 200, 0.14);
+}
+
+.radar::before {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  top: 0;
+  right: 0;
+  border-bottom-left-radius: 100%;
+  background: conic-gradient(
+    from 180deg at 0 100%,
+    rgba(101, 230, 213, 0.45),
+    transparent 35%
+  );
+  content: "";
+  transform-origin: bottom left;
+  animation: radar-sweep 4s linear infinite;
+}
+
+.radar::after {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: 30%;
+  right: 24%;
+  border-radius: 50%;
+  background: #ffcc66;
+  box-shadow: 0 0 18px #ffcc66;
+  content: "";
+}
+
+.radar span {
+  position: relative;
+  z-index: 2;
+  font-size: 4rem;
+  font-weight: 800;
+  color: #65e6d5;
+}
+
+.radar-ring {
+  position: absolute;
+  border: 1px solid rgba(101, 230, 213, 0.22);
+  border-radius: 50%;
+}
+
+.radar-ring-one {
+  width: 65%;
+  height: 65%;
+}
+
+.radar-ring-two {
+  width: 34%;
+  height: 34%;
+}
+
+.radar-card h2,
+.form-card h2 {
+  margin: 4px 0 8px;
+  font-size: 1.65rem;
+}
+
+.radar-card > p:last-child,
+.privacy-note {
+  color: #91a9ba;
+  line-height: 1.6;
+}
+
+.form-card {
+  padding: 42px;
+}
+
+.privacy-note {
+  margin-bottom: 28px;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  margin-top: 10px;
+  color: #c9dbe7;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+select {
   width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(143, 225, 217, 0.2);
+  border-radius: 13px;
+  outline: none;
+  color: #edfaff;
+  background: #0a1d2d;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+select:focus {
+  border-color: #65e6d5;
+  box-shadow: 0 0 0 3px rgba(101, 230, 213, 0.12);
+}
+
+button {
+  margin-top: 20px;
+  padding: 15px 20px;
+  border: 0;
+  border-radius: 14px;
+  color: #03211e;
+  background: linear-gradient(135deg, #65e6d5, #92f2c7);
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(101, 230, 213, 0.2);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.status-message {
+  margin: 18px 0 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(101, 230, 213, 0.22);
+  border-radius: 12px;
+  color: #aaf4e8;
+  background: rgba(101, 230, 213, 0.08);
+}
+
+footer {
+  padding: 30px 0 0;
+  color: #708999;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+@keyframes radar-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding-top: 38px;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  .dashboard-grid {
+    grid-template-columns: 1fr;
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+
+  .radar-card {
+    min-height: 470px;
+  }
+
+  .form-card,
+  .radar-card {
+    padding: 28px;
+    border-radius: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar::before {
+    animation: none;
   }
 }
